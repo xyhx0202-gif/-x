@@ -1,0 +1,8 @@
+# 解压超解压 wx5144a36f341427a0 / app_name=jycjywx / version=1.1.3
+# 远程脚本已托管: https://raw.githubusercontent.com/xyhx0202-gif/-x/refs/heads/main/jycjywx_all.js
+hostname = game.zuiqiangyingyu.net
+
+# GET 响应合并: config/info 与 multi-get 共用同一个远程脚本
+^https?:\/\/game\.zuiqiangyingyu\.net\/common\/(config\/info|game-data\/multi-get)\? url script-response-body https://raw.githubusercontent.com/xyhx0202-gif/-x/refs/heads/main/jycjywx_all.js
+# POST 请求: game-data/save 写 cardPiece 时自动回填 d_data=999999
+^https?:\/\/game\.zuiqiangyingyu\.net\/common\/game-data\/save url script-request-body https://raw.githubusercontent.com/xyhx0202-gif/-x/refs/heads/main/jycjywx_all.js
